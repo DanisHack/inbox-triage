@@ -120,6 +120,18 @@ The skill follows strict safety rules:
 - When unsure, escalates to "needs a decision" rather than auto-drafting.
 - If you ask it to send a draft, it will confirm the specific draft and recipient first.
 
+## What this does NOT do
+
+This skill is a single instrument. It triages one inbox, one time, then stops. Here's what it deliberately does not do:
+
+- **No memory across runs.** It doesn't remember what it triaged last time, what you corrected, or what rules you wish it had learned. Every run starts fresh.
+- **No scheduling or background running.** It doesn't run on its own. You invoke it, it runs, it's done. There is no cron, no polling, no "check my inbox every morning."
+- **No calendar, tasks, or other integrations.** It reads Gmail and writes Gmail drafts. It doesn't check your calendar for conflicts, create tasks, update a CRM, or talk to any other tool.
+- **No cross-skill coordination.** It doesn't hand off work to other skills or receive instructions from them. It's self-contained.
+- **No learning or adaptation.** It doesn't get better over time. If you want different categorization rules, you edit them in SKILL.md yourself.
+
+The gap between "I triaged my inbox once" and "my inbox is handled" is orchestration — sequencing runs, remembering context between them, integrating with other tools, and running without being asked. Orchestration is a system, not a single skill. This skill does the single-pass triage well. Closing that gap requires building around it, not inside it.
+
 ## License
 
 MIT
