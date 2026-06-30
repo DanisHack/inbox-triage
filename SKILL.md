@@ -77,8 +77,13 @@ When in doubt between needs-a-decision and routine, choose needs-a-decision. It'
 For each message in the **routine** bucket:
 - Compose a short, professional reply that matches what the user would likely send.
 - Keep it brief — 1–3 sentences. Match a natural, non-corporate tone.
-- Use `create_draft` to save it as a Gmail draft. NEVER use any send functionality.
-- Record the draft ID so you can report it.
+- Use `create_draft` with these parameters:
+  - `to`: the sender's email address (reply to whoever sent the message)
+  - `subject`: the original subject (prepend "Re: " if not already present)
+  - `replyToMessageId`: the message ID of the message being replied to (so the draft threads correctly in Gmail)
+  - `body`: the drafted reply text
+- NEVER use any send functionality. Only `create_draft`.
+- Record the draft ID so you can report it in the summary.
 
 If a routine message doesn't have an obvious reply (you're unsure what the user would say), move it to needs-a-decision instead of guessing.
 
