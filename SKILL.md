@@ -114,7 +114,12 @@ Skipped N messages (marketing, cold outreach, notifications).
 (no per-item listing needed for noise — just the count)
 ```
 
-If needs-a-decision has more than 5 items, still list them all but put the top 3–5 most time-sensitive ones first.
+Formatting rules for the summary:
+- Each context line must be ONE line, under 100 characters. No multi-line descriptions.
+- "Needs You" items go first and must include: who it's from + what they need from you.
+- If needs-a-decision has more than 5 items, list them all but put the most time-sensitive ones first.
+- The entire summary should be scannable in under 60 seconds.
+- Do NOT include message IDs, thread IDs, or technical details in the summary.
 
 ### Step 6 — Confirm and stop
 
