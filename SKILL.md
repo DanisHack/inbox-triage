@@ -45,13 +45,29 @@ Sort every message into exactly one of these four buckets:
 
 4. **noise** — Zero value. Examples: marketing spam that got through filters, unsolicited cold outreach, promotional emails, notifications from services the user doesn't actively use.
 
-<!-- PLACEHOLDER: Customization hook
-     To tune categorization for YOUR inbox, edit the rules above.
-     For example, you might want:
-     - Emails from specific domains always in needs-a-decision
-     - Emails from specific senders always in routine
-     - Specific subject-line patterns routed to noise
-     Add your rules here and they'll be applied during categorization.
+#### Decision flowchart
+
+Apply these checks in order for each message:
+
+1. **Is it from a no-reply address, mailing list, or automated system with no question asked?**
+   - If promotional/marketing → **noise**
+   - If transactional or informational (receipts, alerts, shipping) → **FYI**
+
+2. **Does the message ask the user to make a choice, give approval, weigh in on something ambiguous, or commit resources (money, time, people)?**
+   - Yes → **needs-a-decision**
+
+3. **Does the message expect a reply, but the reply is obvious and low-stakes?** (confirming, acknowledging, simple scheduling)
+   - Yes → **routine**
+
+4. **Everything else** — CC'd threads, newsletters, notifications where someone else owns it → **FYI**
+
+<!-- PLACEHOLDER: Your custom rules
+     To tune categorization for YOUR inbox, add rules here.
+     Examples:
+     - "Emails from @importantclient.com → always needs-a-decision"
+     - "Emails from accounting@mycompany.com → always routine"
+     - "Subject contains 'unsubscribe' or 'webinar' → noise"
+     These rules are checked BEFORE the flowchart above.
 -->
 
 When in doubt between needs-a-decision and routine, choose needs-a-decision. It's safer to surface something unnecessary than to auto-draft a reply to something that needed thought.
